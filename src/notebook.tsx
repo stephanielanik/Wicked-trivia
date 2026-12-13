@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, ChevronDown, Feather, Plus, Search } from 'lucide-react';
-import { categories, confidence, filmReference, scenes } from './content.ts';
+import { categories, confidence, filmReference, scenes, screenplayReference } from './content.ts';
 import { emptyScene, sceneName } from './study.ts';
 import type { Note, SceneStudy, Study } from './study.ts';
 
@@ -20,7 +20,7 @@ export function Guide({ study, save, add, focus }: Props & { add: (scene: string
           <div className="actions"><button onClick={() => add(scene.id)}><Plus size={17}/> Add observation</button><label className="check"><input type="checkbox" checked={entry.done} onChange={event => update({ done: event.target.checked })}/> Mark scene complete</label>{count > 0 && <small>{count} recorded</small>}</div>
         </div>
       </details>;
-    })}</div><p className="muted">Sequence reference · <a href={filmReference} target="_blank" rel="noreferrer">Wicked (2024) plot summary</a></p></>;
+    })}</div><p className="muted">Sequence references · <a href={filmReference} target="_blank" rel="noreferrer">Wicked (2024) plot summary</a> · <a href={screenplayReference} target="_blank" rel="noreferrer">2024 screenplay</a></p></>;
 }
 const blank = (scene: string): Note => ({ id: crypto.randomUUID(), scene, timestamp: '', observation: '', category: categories[2], prompt: '', answer: '', confidence: confidence[0], source: '' });
 export function Notebook({ study, save, newScene, clearNew, back }: Props & { newScene: string | null; clearNew: () => void; back?: () => void }) {

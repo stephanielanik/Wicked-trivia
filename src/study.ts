@@ -10,12 +10,12 @@ export type SceneStudy = { done: boolean; checks: number[]; notes: string };
 export type Result = { questionId: string; response: string; correct: boolean };
 export type Round = { date: string; mode: string; results: Result[] };
 export type Study = {
-  version: 1; notes: Note[]; questions: Question[]; scenes: Record<string, SceneStudy>;
+  version: 1; checklistRevision?: 2; notes: Note[]; questions: Question[]; scenes: Record<string, SceneStudy>;
   rounds: Round[]; cards: Record<string, 'known' | 'review'>;
 };
 export const emptyScene: SceneStudy = { done: false, checks: [], notes: '' };
 export const storageKey = 'wicked-study-v1';
-export const emptyStudy = (): Study => ({ version: 1, notes: [], questions: bundledQuestions, scenes: {}, rounds: [], cards: {} });
+export const emptyStudy = (): Study => ({ version: 1, checklistRevision: 2, notes: [], questions: bundledQuestions, scenes: {}, rounds: [], cards: {} });
 export const deadline = new Date('2026-12-16T01:30:00Z').getTime();
 export const sceneName = (id: string) => scenes.find(scene => scene.id === id)?.title ?? 'General / unsorted';
 
@@ -51,7 +51,7 @@ function isRound(value: unknown): value is Round {
     value.results.length > 0 && unique(value.results.map(result => result.questionId));
 }
 export function parseBackup(value: unknown): Study {
-  if (!object(value) || value.version !== 1 || !list(value.notes, isNote) || !list(value.questions, isQuestion) ||
+  if (!object(value) || value.version !== 1 || (value.checklistRevision !== undefined && value.checklistRevision !== 2) || !list(value.notes, isNote) || !list(value.questions, isQuestion) ||
       !list(value.rounds, isRound) || !object(value.scenes) || !object(value.cards)) {
     throw new Error('This file is not a valid version 1 study backup.');
   }
@@ -97,8 +97,29 @@ export function withBundledQuestions(study: Study): Study {
   return added ? { ...study, questions } : study;
 }
 
-export function loadStudy(raw: string | null): Study {
-  return raw === null ? emptyStudy() : withBundledQuestions(parseBackup(JSON.parse(raw)));
+// Every checklist from the original guide changed in revision 2.
+const revisedSceneIds = new Set([
+  'munchkinland', 'childhood', 'dear-old-shiz', 'roommates', 'wizard-and-i',
+  'loathing', 'dillamond', 'sorcery', 'something-bad', 'fiyero', 'dancing', 'ozdust',
+  'popular', 'classroom-rescue', 'not-that-girl', 'invitation', 'emerald-city',
+  'sentimental-man', 'wizard', 'escape', 'gravity', 'balloon',
+]);
+
+export function migrateChecklist(study: Study): Study {
+  if (study.checklistRevision === 2) return study;
+  const scenes = { ...study.scenes };
+  for (const [id, entry] of Object.entries(scenes)) {
+    if (revisedSceneIds.has(id) && entry.checks.length) scenes[id] = { ...entry, checks: [] };
+  }
+  return { ...study, scenes, checklistRevision: 2 };
+}
+
+export function loadStudy(raw: string | null, persistMigration?: (study: Study) => void): Study {
+  if (raw === null) return emptyStudy();
+  const original = parseBackup(JSON.parse(raw));
+  const migrated = migrateChecklist(original);
+  if (migrated !== original) persistMigration?.(migrated);
+  return withBundledQuestions(migrated);
 }
 
 export function latestResults(rounds: Round[]) {

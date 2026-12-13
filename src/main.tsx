@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDownToLine, ArrowRight, BookOpen, BookOpenCheck, CalendarDays, CircleHelp, ClipboardList, Clock3, Feather, LayoutDashboard, LibraryBig, Plus, Sparkles, Star, Target } from 'lucide-react';
 import { scenes } from './content.ts';
-import { deadline, emptyStudy, importQuestions, latestResults, loadStudy, storageKey, withBundledQuestions } from './study.ts';
+import { deadline, emptyStudy, importQuestions, latestResults, loadStudy, migrateChecklist, storageKey, withBundledQuestions } from './study.ts';
 import type { Study } from './study.ts';
 import { Guide, Notebook } from './notebook.tsx';
 import { Bank, Flashcards, Quiz } from './practice.tsx';
@@ -63,16 +63,25 @@ function Overview({ study, go, newNote }: { study: Study; go: (page: Page) => vo
 }
 function readStudy() {
   try {
-    return { study: loadStudy(localStorage.getItem(storageKey)), error: '' };
+    const raw = localStorage.getItem(storageKey);
+    let error = '';
+    const study = loadStudy(raw, migrated => {
+      try {
+        if (localStorage.getItem(storageKey) === raw) localStorage.setItem(storageKey, JSON.stringify(migrated));
+      } catch {
+        error = 'The checklist update could not be saved yet. Export a backup if local saving continues to fail.';
+      }
+    });
+    return { study, error, blocked: false };
   } catch {
-    return { study: emptyStudy(), error: 'Saved data could not be loaded. Changes are held in memory. Export a backup before leaving, or restore a valid backup to resume local saving.' };
+    return { study: emptyStudy(), error: 'Saved data could not be loaded. Changes are held in memory. Export a backup before leaving, or restore a valid backup to resume local saving.', blocked: true };
   }
 }
 function App() {
   const [loaded] = useState(readStudy);
   const [study, setStudy] = useState(loaded.study);
   const [error, setError] = useState(loaded.error);
-  const current = useRef({ study: loaded.study, blocked: Boolean(loaded.error), unsaved: false });
+  const current = useRef({ study: loaded.study, blocked: loaded.blocked, unsaved: Boolean(loaded.error) });
   const [page, setPage] = useState(currentPage);
   const [noteScene, setNoteScene] = useState<string | null>(null);
   const [guideFocus, setGuideFocus] = useState('');
@@ -121,7 +130,7 @@ function App() {
       {page === 'Question bank' && <Bank study={study} addQuestions={addQuestions}/>}
       {page === 'Quiz' && <Quiz study={study} save={save}/>}
       {page === 'Flashcards' && <Flashcards study={study} save={save}/>}
-      {page === 'Export' && <Export study={study} restore={next => save(withBundledQuestions(next), true)}/>}
+      {page === 'Export' && <Export study={study} restore={next => save(withBundledQuestions(migrateChecklist(next)), true)}/>}
       <footer>Wicked (2024) · Part One <span>Study data is stored on this device.</span></footer>
     </main>
   </div>;

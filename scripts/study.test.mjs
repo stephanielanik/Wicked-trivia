@@ -79,3 +79,32 @@ test('existing-user migration and old backups preserve notes, question IDs, and 
   assert.equal(duplicateImport.skipped, 46);
   assert.deepEqual(duplicateImport.questions, migrated.questions);
 });
+
+test('legacy checklist migration clears outdated ticks and preserves the rest of the study', () => {
+  const legacy = sample();
+  delete legacy.checklistRevision;
+  legacy.scenes.balloon = { checks: [0, 2], done: true, notes: 'Old finale note' };
+  legacy.scenes.roommates = { checks: [1], done: false, notes: 'Room assignment note' };
+  let raw = JSON.stringify(legacy);
+  let writes = 0;
+  const persist = study => { raw = JSON.stringify(study); writes++; };
+  const migrated = loadStudy(raw, persist);
+  assert.deepEqual(migrated, {
+    ...legacy,
+    checklistRevision: 2,
+    scenes: Object.fromEntries(Object.entries(legacy.scenes).map(([id, entry]) => [id, { ...entry, checks: [] }])),
+  });
+  assert.equal(writes, 1);
+  const saved = JSON.parse(raw);
+  saved.scenes.roommates.checks = [3];
+  raw = JSON.stringify(saved);
+  assert.deepEqual(loadStudy(raw, persist), saved);
+  assert.equal(writes, 1);
+});
+
+test('new study data and current backups retain their revised checklist ticks', () => {
+  const fresh = loadStudy(null, () => assert.fail('New study should not run a migration'));
+  assert.deepEqual(fresh.scenes, {});
+  fresh.scenes.roommates = { checks: [4], done: true, notes: 'New guide note' };
+  assert.deepEqual(loadStudy(JSON.stringify(fresh), () => assert.fail('Current revision should not migrate')), fresh);
+});

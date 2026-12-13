@@ -10,29 +10,125 @@ export type Question = {
 export const filmReference = 'https://en.wikipedia.org/wiki/Wicked_(2024_film)#Plot';
 const credits = 'https://www.universalpictures.com/movies/wicked';
 const music = 'https://en.wikipedia.org/wiki/Wicked:_The_Soundtrack';
+export const screenplayReference = 'https://www.scriptslug.com/script/wicked-2024';
 export const scenes = [
-  ['munchkinland', 'No One Mourns the Wicked', 'Opening celebrations in Munchkinland', ['Read legible signs and banners near the celebration.', 'Look for props used to represent the Wicked Witch.', 'Listen for the first questions the crowd asks Glinda.']],
-  ['childhood', 'Elphaba’s childhood', 'Glinda’s account of Elphaba’s early life', ['Compare the costumes and accessories of the adults in the flashback.', 'Record the objects visible around Elphaba as a child.', 'Note who witnesses each display of magic.']],
-  ['dear-old-shiz', 'Arrival at Shiz', 'Elphaba and Nessarose arrive at the university', ['Scan entrance signs, crests and school colors.', 'Describe Nessarose’s wheelchair and any accessories.', 'Track where students stand during the magical outburst.']],
-  ['roommates', 'Room assignments', 'Madame Morrible takes an interest in Elphaba', ['Listen for the exact wording of the room assignment.', 'Compare what each roommate brings into the room.', 'Look for books, furnishings and architectural motifs.']],
-  ['wizard-and-i', 'The Wizard and I', 'Elphaba imagines a future with the Wizard', ['Track transitions between indoor and outdoor locations.', 'Note changes in light, color and costume details.', 'Listen for references to what Elphaba hopes the Wizard will do.']],
-  ['loathing', 'What Is This Feeling?', 'The roommates write home and clash', ['Compare stationery, pens and any readable writing.', 'Look for repeating gestures in the ensemble.', 'Record changes to the room as the song progresses.']],
-  ['dillamond', 'Doctor Dillamond’s classroom', 'A lesson turns into a warning', ['Transcribe the blackboard message and its capitalization.', 'Look for teaching aids, diagrams and readable book titles.', 'Note how the students respond and who stays behind.']],
-  ['something-bad', 'Something Bad', 'Elphaba learns what is happening to the Animals', ['Record the Animals named or shown.', 'Check what objects or materials accompany the warnings.', 'Listen for the distinction between losing speech and being forbidden to speak.']],
-  ['fiyero', 'Fiyero arrives', 'Elphaba encounters Fiyero', ['Note the order of introductions and greetings.', 'Describe Fiyero’s riding outfit and equipment.', 'Listen for how he addresses his horse.']],
-  ['dancing', 'Dancing Through Life', 'Fiyero leads the students toward a night out', ['Look for legible titles and signs in the library.', 'Sketch how the library shelving moves.', 'Notice who handles the hat before Elphaba wears it.']],
-  ['ozdust', 'The Ozdust Ballroom', 'The students go dancing and Glinda joins Elphaba', ['Look for signs or decorations at the entrance.', 'Compare accessories, hats and dance-floor costumes.', 'Watch the order in which characters begin to dance.']],
-  ['popular', 'Popular', 'Glinda gives Elphaba a makeover', ['List the makeover props in order.', 'Observe how the two sides of the room differ.', 'Listen for names and comparisons in Glinda’s advice.']],
-  ['sorcery', 'Sorcery lessons', 'Elphaba and Galinda study with Madame Morrible', ['Record what objects Morrible asks the students to use.', 'Listen for how Morrible describes the source of Elphaba’s power.', 'Compare Elphaba’s and Galinda’s attempts.']],
-  ['classroom-rescue', 'A new teacher and the lion cub', 'The classroom is taken over and Elphaba intervenes', ['Check the cage for markings and distinctive hardware.', 'Note who remains awake during the classroom disruption.', 'Record the route and the objects carried out of the room.']],
-  ['not-that-girl', 'I’m Not That Girl', 'Elphaba reflects after the rescue', ['Note the location and objects carried from the preceding scene.', 'Watch for costume or lighting contrasts between characters.', 'Track what prompts the song to begin.']],
-  ['invitation', 'The invitation and departure', 'Elphaba prepares to travel to the Emerald City', ['Read any visible text and seals on the invitation.', 'Listen for the name announcement and surrounding reactions.', 'Study station signs, luggage, and train markings.']],
-  ['emerald-city', 'One Short Day', 'Elphaba and Glinda explore the Emerald City', ['Read storefront, street and theater signs.', 'Check the stage show for familiar performers and their credits.', 'Track repeated emblems in clothing, architecture and props.']],
-  ['sentimental-man', 'A Sentimental Man', 'The Wizard introduces himself to his visitors', ['Look for repeated images or shapes in the Wizard’s chambers.', 'Record the tools the Wizard handles and the order in which he uses them.', 'Listen for what the Wizard says he wanted.']],
-  ['wizard', 'An audience with the Wizard', 'Elphaba is offered a chance to demonstrate her magic', ['Describe the Wizard’s room and mechanical equipment.', 'Check the Grimmerie’s cover and visible page markings.', 'Record changes in the monkeys and who reacts first.']],
-  ['escape', 'The palace escape', 'Elphaba and Glinda flee after the spell', ['Watch the route through the palace and how the doors work.', 'Listen for language used in the public announcement.', 'Note when Elphaba acquires each object she takes with her.']],
-  ['balloon', 'The balloon escape attempt', 'Elphaba and Glinda look for a way out of the palace', ['Look for markings on the balloon and its basket.', 'Trace the changes in the room as the escape goes wrong.', 'Record where the characters go next.']],
-  ['gravity', 'Defying Gravity', 'The confrontation above the Emerald City', ['Record when the broom begins to move and when it is ridden.', 'Track the cloak and other changes in Elphaba’s silhouette.', 'Watch the order of reaction shots, final images and title cards.']],
+  ['munchkinland', 'No One Mourns the Wicked', 'From the opening images to Glinda’s account of the Witch', [
+    'Which four travelers can you make out on the Yellow Brick Road before the celebration?',
+    'What does the crowd do with the Witch effigy, and who sets it alight?',
+    'Which question gets Glinda to talk about her own relationship with the Witch?',
+  ]],
+  ['childhood', 'Elphaba’s birth and childhood', 'Glinda recounts the Thropp family’s past', [
+    'What color is the traveling salesman’s drink, and who drinks it?',
+    'Who is in the room when Elphaba is born, and who calls attention to her skin?',
+    'Who comforts young Elphaba after the other children taunt her, and what do they chant?',
+  ]],
+  ['dear-old-shiz', 'Arrival at Shiz', 'Arrival by water and the courtyard welcome before Miss Coddle’s announcements', [
+    'Compare Galinda’s arrival by boat with Elphaba accompanying Nessarose. Who greets them?',
+    'Which faculty members does the Shiz president introduce, and what subjects are named?',
+    'Which three fields of study does Morrible name in her welcome?',
+  ]],
+  ['roommates', 'Dorm assignments and the courtyard outburst', 'Miss Coddle’s announcements through Morrible’s offer of private instruction', [
+    'Record Miss Coddle’s title and the dormitory designations you can read or hear.',
+    'What does Galinda say she has already been assigned, and what is the title of the essay she mentions to Morrible?',
+    'How does Miss Coddle misunderstand Elphaba’s role when she greets Nessarose? What happens when staff try to move Nessarose?',
+    'Which people and objects move during the outburst, and what does Morrible do in response?',
+    'How does Galinda accidentally volunteer to share her suite, and what instruction does Morrible offer Elphaba privately?',
+  ]],
+  ['wizard-and-i', 'The Wizard and I', 'Elphaba imagines how meeting the Wizard could change her life', [
+    'What change to her appearance does Elphaba imagine the Wizard offering?',
+    'What celebration does she envision, and what is it supposedly celebrating?',
+    'At the climactic outdoor leap, which shapes or details can you actually make out in the sky?',
+  ]],
+  ['loathing', 'The roommates and What Is This Feeling?', 'Inside the shared room, through the letters home and campus montage', [
+    'Which belongings show how Galinda has divided up the room, and where is Elphaba expected to sleep?',
+    'How do the roommates address their letters home, and which details do they each single out about the other?',
+    'During the montage, how do the students show whose side they are on, and what makes Galinda jump in the dorm room?',
+  ]],
+  ['dillamond', 'Doctor Dillamond’s history class', 'The lesson on the Great Drought and the message that ends class', [
+    'Which Animals and academic tasks does Dillamond pair when describing the old Shiz?',
+    'Transcribe the message behind the teaching display, including its capitalization.',
+    'Who stays after class, what flower do they discuss, and why does Dillamond say he likes it?',
+  ]],
+  ['sorcery', 'Morrible’s private levitation lesson', 'Elphaba practices with Morrible after Dillamond’s class', [
+    'What object is Elphaba supposed to levitate, and what does Morrible tell her to do with her eyes and toes?',
+    'Which parts of the room react while Elphaba talks about what happened to Dillamond?',
+    'Where does the object land, and how does Morrible connect emotion to Elphaba’s chances of meeting the Wizard?',
+  ]],
+  ['something-bad', 'Something Bad', 'Elphaba follows Dillamond and overhears the Animals’ meeting', [
+    'Which Animals attend the meeting, and which cases of lost speech are described?',
+    'How does Dillamond react when he discovers Elphaba has overheard them?',
+    'Whom does Elphaba expect to help the Animals, and how does Dillamond respond?',
+  ]],
+  ['fiyero', 'Fiyero arrives at Shiz', 'Elphaba meets Fiyero and his horse before the library scene', [
+    'What is Elphaba doing when Fiyero and his horse come upon her?',
+    'Who speaks first in the encounter, and how does the horse take part?',
+    'Which assumptions about Elphaba does Fiyero voice, and how does she answer him?',
+  ]],
+  ['dancing', 'Dancing Through Life and the Ozdust invitations', 'The moving library, the invitation pairings, and the gift of the hat', [
+    'Watch which circular shelves and ladders rotate, and how Fiyero uses them to climb or cross the library.',
+    'Who handles Boq’s red handkerchief, and where does Galinda put it during their exchange?',
+    'Trace whom Boq approaches first, whom Galinda redirects him to, and whom Galinda plans to go with.',
+    'In the dorm, whom does Galinda credit for the pointed hat, and what reason does she give Elphaba for wearing it?',
+  ]],
+  ['ozdust', 'Arrival and dancing at the Ozdust Ballroom', 'The students reach the club, then Galinda joins Elphaba on the floor', [
+    'How do the students reach the ballroom, and which performers or instruments can you pick out inside?',
+    'What does Nessarose assume about Boq’s invitation, and what explanation does he give her?',
+    'What does Morrible hand Galinda, and what does she tell her about Elphaba’s role in getting her into the seminar?',
+    'Trace the reaction to Elphaba’s hat, the first movement Galinda copies, and when the music resumes.',
+  ]],
+  ['popular', 'Popular', 'Back in the dorm after the Ozdust, Galinda offers Elphaba a makeover', [
+    'What does Galinda try to turn into a ball gown, and how many attempts can you count?',
+    'Which makeover prop does Galinda place in Elphaba’s hair, and what does Elphaba do when she sees herself in the mirror?',
+    'When the red shoes appear, count the heel clicks from the film rather than assuming a total.',
+  ]],
+  ['classroom-rescue', 'Dillamond’s removal and the lion cub', 'The new professor demonstrates the cage and the cub escapes', [
+    'Who announces the replacement teacher, and how does the professor explain what the cage is meant to prevent?',
+    'What flowers rise in the classroom, and which student is still awake and helps Elphaba?',
+    'How do they carry the cub out, and what do they give it to drink in the woods?',
+  ]],
+  ['not-that-girl', 'I’m Not That Girl', 'The conversation in the woods gives way to Elphaba’s solo', [
+    'Who notices the scratch, and how does Fiyero explain it?',
+    'When Fiyero says he needs to get to safety, what does he then say he meant?',
+    'Which hair color and imagery does Elphaba use to describe the girl she thinks Fiyero wants?',
+  ]],
+  ['invitation', 'The Wizard’s invitation and the train departure', 'The invitation arrives at Shiz before the party gathers at the station', [
+    'Describe the miniature carrier for the invitation and the sounds it makes as it approaches.',
+    'What title does the invitation use for the Wizard, and what restriction is read aloud?',
+    'What does Morrible do when it starts to rain, and how does she explain it?',
+    'At the station, what reason does Galinda give for changing her name, and who decides to travel with Elphaba?',
+  ]],
+  ['emerald-city', 'One Short Day and Wizomania', 'From the city visit through the stage show, before entering the palace', [
+    'Which matching accessories do Elphaba and Glinda pick up as they explore the city?',
+    'What does the Wizomania show say about the Grimmerie, and what qualifies the newcomer as the expected Wizard in its story?',
+    'How is the balloon represented on the Wizomania stage, and who performs the account of the Wizard’s arrival?',
+  ]],
+  ['sentimental-man', 'Meeting the Wizard and A Sentimental Man', 'From the mechanical greeting through the song and the model of Oz', [
+    'How does the mechanical head introduce itself, and what changes when the Wizard recognizes Elphaba?',
+    'What keepsake does the Wizard produce for Elphaba, and where does he appear to find it?',
+    'Who operates the road-color mechanism, which colors do they try, and who asks to return to yellow?',
+    'What relationship does the Wizard say he always wanted during the song?',
+  ]],
+  ['wizard', 'An audience with the Wizard: the Grimmerie', 'After the song, the Wizard asks Elphaba to demonstrate her magic', [
+    'What does Elphaba ask him to do for the Animals, and what does he demand first?',
+    'Who presents the Grimmerie, which kind of spell is suggested, and who can read the writing?',
+    'Which monkey is singled out, how do the other monkeys react, and what new use does the Wizard see for them?',
+  ]],
+  ['escape', 'Flight through the palace', 'Elphaba takes the Grimmerie and flees, before the broom spell', [
+    'Who follows Elphaba out of the throne room, and what does Glinda urge her to do?',
+    'Which actions in the palace show who controls the guards and the flying monkeys?',
+    'What accusations does Morrible make in the announcement, and what does she tell Oz to disbelieve?',
+  ]],
+  ['gravity', 'Defying Gravity: the broom and the leap', 'The attic spell, the decision to part, and Elphaba’s first flight', [
+    'Which spell does Glinda recognize, and which object finally levitates?',
+    'What does Glinda put around Elphaba, and when does she do it relative to the guards breaking in?',
+    'Who draws the guards’ attention at the ledge, and what reflection appears as Elphaba falls?',
+  ]],
+  // Keep the retired section’s ID so its checklist state and associated observations remain accessible.
+  ['balloon', 'Defying Gravity: the final intercut', 'Reactions across Oz after Elphaba takes flight, through the closing title', [
+    'What happens to Governor Thropp as Nessarose hears the broadcast?',
+    'Who leaves Shiz on horseback, and what is happening at the university as he rides out?',
+    'Which opening-song refrain returns in the final confrontation, and what wording appears on the closing title?',
+  ]],
 ].map(([id, title, context, prompts]) => ({ id: id as string, title: title as string, context: context as string, prompts: prompts as string[] }));
 
 function seed(id: string, prompt: string, answer: string, explanation: string, category: number, difficulty: number, source: string, distractors: string[]): Question {
