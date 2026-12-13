@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import researchBank from '../research/wicked-part-one-question-bank.json' with { type: 'json' };
 import { categories, scenes, seeds } from '../src/content.ts';
-import { emptyStudy, exportMarkdown, importQuestions, latestResults, parseBackup, weakCategories } from '../src/study.ts';
+import { emptyStudy, exportMarkdown, importQuestions, latestResults, loadStudy, normalize, parseBackup, weakCategories, withBundledQuestions } from '../src/study.ts';
 
 const sample = () => {
   const study = emptyStudy();
@@ -45,4 +46,36 @@ test('bank imports skip normalized duplicate prompts and IDs without replacing e
   assert.deepEqual(questions.slice(0, -1), study.questions);
   assert.deepEqual(parseBackup({ ...study, questions }).rounds, study.rounds);
   assert.throws(() => importQuestions([fresh, { prompt: 'incomplete' }], study.questions), /Question 2/);
+});
+
+test('first-time installs include all starters and research questions with their original metadata', () => {
+  const { questions } = loadStudy(null);
+  assert.equal(questions.length, 58);
+  assert.equal(questions.filter(question => question.verified).length, 25);
+  assert.equal(questions.filter(question => !question.verified).length, 33);
+  assert.equal(new Set(questions.map(question => normalize(question.prompt))).size, 58);
+  assert.deepEqual(questions, [...seeds, ...researchBank.questions]);
+});
+
+test('existing-user migration and old backups preserve notes, question IDs, and progress', () => {
+  const legacy = sample();
+  const [lead] = researchBank.questions;
+  const previouslyImported = { ...lead, id: 'already-imported', prompt: `  ${lead.prompt.toUpperCase()}!  ` };
+  const custom = { ...seeds[0], id: 'personal-question', prompt: 'What did I notice in the opening?' };
+  legacy.questions = [...seeds, previouslyImported, custom];
+  legacy.cards[previouslyImported.id] = 'known';
+  const date = '2026-12-13T18:14:00Z';
+  legacy.rounds.push({ date, mode: 'Free response', results: [{ questionId: previouslyImported.id, response: 'Tentative', correct: true }] });
+
+  const raw = JSON.stringify(legacy);
+  const migrated = loadStudy(raw);
+  assert.deepEqual(migrated, { ...legacy, questions: [...legacy.questions, ...researchBank.questions.slice(1)] });
+  assert.deepEqual(JSON.parse(raw), legacy);
+  assert.deepEqual(loadStudy(JSON.stringify(migrated)), migrated);
+  assert.strictEqual(withBundledQuestions(migrated), migrated);
+  assert.deepEqual(withBundledQuestions(parseBackup(JSON.parse(raw))), migrated);
+  const duplicateImport = importQuestions(researchBank, migrated.questions);
+  assert.equal(duplicateImport.added, 0);
+  assert.equal(duplicateImport.skipped, 46);
+  assert.deepEqual(duplicateImport.questions, migrated.questions);
 });

@@ -1,6 +1,6 @@
 # Wicked (2024) Part One question bank
 
-Import the JSON file through the app's Import Questions feature. It matches the `Question` structure in `src/content.ts`.
+The app bundles this JSON with the starter questions and adds new entries when saved study data loads. It also matches the app's manual question import format.
 
 ## Confidence and source policy
 

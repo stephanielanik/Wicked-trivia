@@ -1,5 +1,6 @@
 import { categories, confidence, difficulties, scenes, seeds } from './content.ts';
 import type { Category, Question } from './content.ts';
+import researchBank from '../research/wicked-part-one-question-bank.json' with { type: 'json' };
 
 export type Note = {
   id: string; scene: string; timestamp: string; observation: string; category: Category;
@@ -14,7 +15,7 @@ export type Study = {
 };
 export const emptyScene: SceneStudy = { done: false, checks: [], notes: '' };
 export const storageKey = 'wicked-study-v1';
-export const emptyStudy = (): Study => ({ version: 1, notes: [], questions: seeds, scenes: {}, rounds: [], cards: {} });
+export const emptyStudy = (): Study => ({ version: 1, notes: [], questions: bundledQuestions, scenes: {}, rounds: [], cards: {} });
 export const deadline = new Date('2026-12-16T01:30:00Z').getTime();
 export const sceneName = (id: string) => scenes.find(scene => scene.id === id)?.title ?? 'General / unsorted';
 
@@ -87,6 +88,17 @@ export function importQuestions(value: unknown, existing: Question[]) {
     return true;
   });
   return { questions: [...existing, ...added], added: added.length, skipped: questions.length - added.length };
+}
+
+const bundledQuestions = importQuestions(researchBank, seeds).questions;
+
+export function withBundledQuestions(study: Study): Study {
+  const { questions, added } = importQuestions(bundledQuestions, study.questions);
+  return added ? { ...study, questions } : study;
+}
+
+export function loadStudy(raw: string | null): Study {
+  return raw === null ? emptyStudy() : withBundledQuestions(parseBackup(JSON.parse(raw)));
 }
 
 export function latestResults(rounds: Round[]) {

@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDownToLine, ArrowRight, BookOpen, BookOpenCheck, CalendarDays, CircleHelp, ClipboardList, Clock3, Feather, LayoutDashboard, LibraryBig, Plus, Sparkles, Star, Target } from 'lucide-react';
 import { scenes } from './content.ts';
-import { deadline, emptyStudy, latestResults, parseBackup, storageKey } from './study.ts';
+import { deadline, emptyStudy, importQuestions, latestResults, loadStudy, storageKey, withBundledQuestions } from './study.ts';
 import type { Study } from './study.ts';
 import { Guide, Notebook } from './notebook.tsx';
 import { Bank, Flashcards, Quiz } from './practice.tsx';
@@ -63,8 +63,7 @@ function Overview({ study, go, newNote }: { study: Study; go: (page: Page) => vo
 }
 function readStudy() {
   try {
-    const raw = localStorage.getItem(storageKey);
-    return { study: raw ? parseBackup(JSON.parse(raw)) : emptyStudy(), error: '' };
+    return { study: loadStudy(localStorage.getItem(storageKey)), error: '' };
   } catch {
     return { study: emptyStudy(), error: 'Saved data could not be loaded. Changes are held in memory. Export a backup before leaving, or restore a valid backup to resume local saving.' };
   }
@@ -73,7 +72,7 @@ function App() {
   const [loaded] = useState(readStudy);
   const [study, setStudy] = useState(loaded.study);
   const [error, setError] = useState(loaded.error);
-  const [blocked, setBlocked] = useState(Boolean(loaded.error));
+  const current = useRef({ study: loaded.study, blocked: Boolean(loaded.error), unsaved: false });
   const [page, setPage] = useState(currentPage);
   const [noteScene, setNoteScene] = useState<string | null>(null);
   const [guideFocus, setGuideFocus] = useState('');
@@ -84,11 +83,29 @@ function App() {
   }, []);
   function go(next: Page) { setPage(next); location.hash = pageSlug(next); window.scrollTo(0, 0); }
   function save(next: Study, restore = false) {
+    const state = current.current;
+    state.study = next;
     setStudy(next);
-    if (blocked && !restore) return true;
-    if (restore) setBlocked(false);
-    try { localStorage.setItem(storageKey, JSON.stringify(next)); setError(''); return true; }
-    catch { setError('Local saving failed. Changes are held in memory. Download a JSON backup before leaving.'); return false; }
+    if (state.blocked && !restore) return true;
+    if (restore) state.blocked = false;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      state.unsaved = false;
+      setError('');
+      return true;
+    } catch {
+      state.unsaved = true;
+      setError('Local saving failed. Changes are held in memory. Download a JSON backup before leaving.');
+      return false;
+    }
+  }
+  function addQuestions(value: unknown) {
+    const state = current.current;
+    // A file read may finish after another tab or screen has saved an observation.
+    const base = state.blocked || state.unsaved ? state.study : loadStudy(localStorage.getItem(storageKey));
+    const result = importQuestions(value, base.questions);
+    if (result.added) save({ ...base, questions: result.questions });
+    return result;
   }
   function newNote(scene = '') { setGuideFocus(scene); setNoteScene(scene); go('Notebook'); }
   return <div className="shell">
@@ -101,10 +118,10 @@ function App() {
       {page === 'Overview' && <Overview study={study} go={go} newNote={() => newNote()}/>}
       {page === 'Rewatch guide' && <Guide study={study} save={save} add={newNote} focus={guideFocus}/>}
       {page === 'Notebook' && <Notebook study={study} save={save} newScene={noteScene} clearNew={() => setNoteScene(null)} back={guideFocus ? () => { setNoteScene(null); go('Rewatch guide'); } : undefined}/>}
-      {page === 'Question bank' && <Bank study={study} save={save}/>}
+      {page === 'Question bank' && <Bank study={study} addQuestions={addQuestions}/>}
       {page === 'Quiz' && <Quiz study={study} save={save}/>}
       {page === 'Flashcards' && <Flashcards study={study} save={save}/>}
-      {page === 'Export' && <Export study={study} restore={next => save(next, true)}/>}
+      {page === 'Export' && <Export study={study} restore={next => save(withBundledQuestions(next), true)}/>}
       <footer>Wicked (2024) · Part One <span>Study data is stored on this device.</span></footer>
     </main>
   </div>;
