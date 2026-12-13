@@ -337,7 +337,7 @@
       "explanation": "Production designer Nathan Crowley persuaded the studio to plant about nine million tulips rather than rely entirely on visual effects.",
       "category": "Production trivia",
       "difficulty": "Hard",
-      "source": "https://www.radiotimes.com/movies/wicked-production-designer-interview-exclusive/",
+      "source": "https://www.radiotimes.com/app/we-planted-nine-million-tulips/",
       "verified": true,
       "distractors": [
         "One million",
@@ -352,7 +352,7 @@
       "explanation": "The bulbs were sourced from Holland with help from local farmers in Norfolk.",
       "category": "Production trivia",
       "difficulty": "Diabolical",
-      "source": "https://www.radiotimes.com/movies/wicked-production-designer-interview-exclusive/",
+      "source": "https://www.radiotimes.com/app/we-planted-nine-million-tulips/",
       "verified": true,
       "distractors": [
         "Hertfordshire, England",
@@ -367,7 +367,7 @@
       "explanation": "Production used Sky Studios Elstree and additional stages at Leavesden.",
       "category": "Production trivia",
       "difficulty": "Medium",
-      "source": "https://www.radiotimes.com/movies/wicked-production-designer-interview-exclusive/",
+      "source": "https://www.radiotimes.com/app/we-planted-nine-million-tulips/",
       "verified": true,
       "distractors": [
         "United States",
@@ -382,7 +382,7 @@
       "explanation": "Crowley said all 13 stages across the 27.5-acre site were used, with six more at Leavesden.",
       "category": "Production trivia",
       "difficulty": "Diabolical",
-      "source": "https://www.radiotimes.com/movies/wicked-production-designer-interview-exclusive/",
+      "source": "https://www.radiotimes.com/app/we-planted-nine-million-tulips/",
       "verified": true,
       "distractors": [
         "Eight",
@@ -469,11 +469,11 @@
       "id": "wizard-head-height",
       "prompt": "How tall was the physical animatronic Wizard head built for the film?",
       "answer": "15 feet",
-      "explanation": "Production designer Nathan Crowley described the enormous practical head and its animatronic expressions in an interview. The linked NPR listing does not currently expose a transcript confirming this number; verify before use.",
+      "explanation": "Production designer Nathan Crowley described the enormous practical head and its animatronic expressions in an interview.",
       "category": "Production trivia",
       "difficulty": "Diabolical",
-      "source": "https://pod.wave.co/podcast/all-of-it/nathan-crowley-on-designing-the-wicked-sets-the-big-picture-e730104b",
-      "verified": false,
+      "source": "https://www.radiotimes.com/app/we-planted-nine-million-tulips/",
+      "verified": true,
       "distractors": [
         "8 feet",
         "10 feet",
@@ -487,7 +487,7 @@
       "explanation": "Production designer Nathan Crowley said the crew built three giant back lots.",
       "category": "Production trivia",
       "difficulty": "Hard",
-      "source": "https://www.radiotimes.com/movies/wicked-production-designer-interview-exclusive/",
+      "source": "https://www.radiotimes.com/app/we-planted-nine-million-tulips/",
       "verified": true,
       "distractors": [
         "One",
@@ -502,7 +502,7 @@
       "explanation": "The production designer described the back-lot sets as 35–50 feet high.",
       "category": "Production trivia",
       "difficulty": "Diabolical",
-      "source": "https://www.radiotimes.com/movies/wicked-production-designer-interview-exclusive/",
+      "source": "https://www.radiotimes.com/app/we-planted-nine-million-tulips/",
       "verified": true,
       "distractors": [
         "10–20 feet",
@@ -517,7 +517,7 @@
       "explanation": "The production designer described the back-lot builds as taking up to 20 weeks.",
       "category": "Production trivia",
       "difficulty": "Diabolical",
-      "source": "https://www.radiotimes.com/movies/wicked-production-designer-interview-exclusive/",
+      "source": "https://www.radiotimes.com/app/we-planted-nine-million-tulips/",
       "verified": true,
       "distractors": [
         "Four weeks",
@@ -532,7 +532,7 @@
       "explanation": "The production used all 13 stages at Sky Studios Elstree and another six at Leavesden.",
       "category": "Production trivia",
       "difficulty": "Diabolical",
-      "source": "https://www.radiotimes.com/movies/wicked-production-designer-interview-exclusive/",
+      "source": "https://www.radiotimes.com/app/we-planted-nine-million-tulips/",
       "verified": true,
       "distractors": [
         "Two",
